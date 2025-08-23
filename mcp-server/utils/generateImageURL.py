@@ -1,16 +1,17 @@
+import os
 from google import genai
 from google.genai import types
 from PIL import Image
 from io import BytesIO
 import base64
-
-# Your Gemini API key
-geminiAPI = 'AIzaSyDEUjguUvHog-gbV-mAIedE1v8pEpCTpBQ'
+from dotenv import load_dotenv
+load_dotenv()
 
 
 def generateImageURL(query: str):
     try:
-        client = genai.Client(api_key=geminiAPI)
+        client = os.environ.get("GEMINI_API_KEY")
+
         contents = query
 
         response = client.models.generate_content(

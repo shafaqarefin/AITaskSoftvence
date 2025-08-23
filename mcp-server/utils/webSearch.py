@@ -1,9 +1,19 @@
 import requests
 import json
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from a .env file
+load_dotenv()
 
 
 def webSearch(query: str):
-    serperKey = 'f0aa1bcd31abbedf5c4f5adf8c5e13344f43d02d'
+    # Get the API key from environment variables
+    serperKey = os.environ.get("SERPER_API_KEY")
+
+    if not serperKey:
+        raise ValueError("SERPER_API_KEY not found in environment variables")
+
     url = "https://google.serper.dev/search"
 
     if query == '':
@@ -18,7 +28,6 @@ def webSearch(query: str):
         'Content-Type': 'application/json'
     }
 
-    response = requests.request(
-        "POST", url, headers=headers, data=payload).json()
+    response = requests.post(url, headers=headers, data=payload).json()
 
     return response
